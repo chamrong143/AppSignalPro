@@ -53,7 +53,7 @@
 }
 
 </style>
-<title>ORDER FLOW PRO v6.21</title>
+<title>ORDER FLOW PRO v6.22</title>
 <meta name="theme-color" content="#05071e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1304,7 +1304,7 @@ html[data-theme="dark"] body{
 html{height:-webkit-fill-available;-webkit-text-size-adjust:100%}
 body{overscroll-behavior-y:contain;-webkit-tap-highlight-color:transparent}
 button,.chip,.cxb,.tfb,.ctb,#chart{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
-#chart,#chart svg{touch-action:none;overscroll-behavior:none}#chart svg{display:block}
+#chart,#chart svg{touch-action:none;overscroll-behavior:none}#chart{overflow:hidden}#chart svg{display:block;max-width:100%;max-height:100%}
 .cxbar,.tools,#fp-bar,#tpo-bar,#of-ov-bar,.seg{-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .cxbar::-webkit-scrollbar,.tools::-webkit-scrollbar,#fp-bar::-webkit-scrollbar,#tpo-bar::-webkit-scrollbar,#of-ov-bar::-webkit-scrollbar{display:none}
 @media(pointer:coarse){
@@ -2002,7 +2002,7 @@ nav.tabs[hidden]{display:none!important}
 #v-chart.fs .cxbar{position:static!important;flex:none!important;margin:0!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 #v-chart.fs .cxbar>*{flex:0 0 auto!important}
 #v-chart.fs #cxd,#v-chart.fs #tpo-bar,#v-chart.fs #fp-bar,#v-chart.fs #of-ov-bar{flex:none!important;margin:0!important}
-#v-chart.fs #chart{flex:1 1 auto!important;height:100%!important;min-height:0!important;width:100%!important;border-radius:12px!important}
+#v-chart.fs .split-wrap{flex:1 1 auto!important;min-height:0!important;height:100%!important}#v-chart.fs #chart{flex:1 1 auto!important;height:100%!important;min-height:0!important;width:100%!important;border-radius:12px!important;overflow:hidden!important}
 #v-chart.fs .legend{display:none!important}
 #fs-bar{display:none;align-items:center;justify-content:space-between;gap:8px;padding:4px 8px;border-radius:10px;background:rgba(15,23,42,.92);border:1px solid rgba(148,163,184,.2);flex:none}
 #v-chart.fs #fs-bar{display:flex}
@@ -3766,7 +3766,7 @@ for (let tried = 0; tried < 5; tried++) {
   throw new Error(msg || 'price');
 }
 }
-const CH = { n: store.get('chn', 90), off: 0, yOff: 0, yZoom: 1, liq: store.get('chliq', true), zones: store.get('chz', true), plan: store.get('chp', true), kz: store.get('chk', true), struct: store.get('chs', true), ict: store.get('chi', true), ema: store.get('che', true), vwap: store.get('chvwap', true), ua: store.get('chua', true), prof: store.get('chpf', true), heat: store.get('chheat', true), abs: store.get('chabs', true), tape: store.get('chtape', true), stat: store.get('chstat', true), vp2: store.get('chvp2', true), lvl: store.get('chv', true), alerts: store.get('alerts', []), pd: store.get('chd', true), geo: null, type: store.get('cht', 'candle'), bb: store.get('chbb', false), rsi: store.get('chrsi', false), cvd: store.get('chcvd', true), dr: store.get('draws', []), mag: store.get('mag', true), tool: '', sel: null, draft: null };
+const CH = { n: (store.get('cht', 'candle') !== 'fp' && store.get('chn', 90) < 20) ? 90 : store.get('chn', 90), off: 0, yOff: 0, yZoom: 1, liq: store.get('chliq', true), zones: store.get('chz', true), plan: store.get('chp', true), kz: store.get('chk', true), struct: store.get('chs', true), ict: store.get('chi', true), ema: store.get('che', true), vwap: store.get('chvwap', true), ua: store.get('chua', true), prof: store.get('chpf', true), heat: store.get('chheat', true), abs: store.get('chabs', true), tape: store.get('chtape', true), stat: store.get('chstat', true), vp2: store.get('chvp2', true), lvl: store.get('chv', true), alerts: store.get('alerts', []), pd: store.get('chd', true), geo: null, type: store.get('cht', 'candle'), bb: store.get('chbb', false), rsi: store.get('chrsi', false), cvd: store.get('chcvd', true), dr: store.get('draws', []), mag: store.get('mag', true), tool: '', sel: null, draft: null };
 CH.alerts = Array.isArray(CH.alerts) ? CH.alerts.filter(a => a && isFinite(a.p)) : [];
 CH.dr = Array.isArray(CH.dr) ? CH.dr.filter(d => d && typeof d === 'object' && d.a && isFinite(d.a.t) && isFinite(d.a.p)) : [];
 function cdText() {
@@ -5963,7 +5963,8 @@ if (c && c.length && typeof BN !== 'undefined' && BN.on && !BN.started && (!RT.b
 if (!r || !c || !c.length) { box.innerHTML = `<div class="cxe">${S.loading ? `<i class="spin"></i><span>កំពុងទាញទិន្នន័យ ${esc(SYM.name)}…</span>` : `<span>មិនទាន់មានទិន្នន័យ Live សម្រាប់ <b>${SYM.name}</b></span><div class="cxe-btns"><button type="button" class="cxe-btn" onclick="loadLive(true)">⟳ ទាញទិន្នន័យឥឡូវ</button><button type="button" class="cxe-btn sec" onclick="var d=document.getElementById('cxl');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'nearest'});}">🔑 បញ្ចូល API Key</button></div>`}</div>`; $('#legend').innerHTML = ''; return; }
 try {
 checkAlerts(c[c.length - 1].c);
-const W = Math.max(340, Math.floor(box.clientWidth || 960)), mob = W < 620;
+if (!box.clientWidth || !box.clientHeight) return;
+const W = Math.max(320, Math.floor(box.clientWidth)), mob = W < 620;
 const Hh = Math.max(340, Math.floor(box.clientHeight || (mob ? 460 : 580))), pl = 8, pr = mob ? 62 : 86, pt = mob ? 66 : 68, MM = 42, PH_RSI = CH.rsi ? 76 : 0, PH_CVD = CH.cvd ? 74 : 0, PH = PH_RSI + PH_CVD, pb = 28 + MM + PH;
 const n = c.length, minOff = -Math.max(20, Math.round(CH.n * 0.72)), off = Math.max(minOff, Math.min(CH.off, n - 40)); CH.off = off;
 const histOff = Math.max(0, off), lead = Math.max(0, -off);
@@ -9634,9 +9635,11 @@ window.__setChartType = t => {
   const prev = CH.type;
   if (t === 'fp' && prev !== 'fp') {
     const mobW = window.innerWidth < 680;
-    if (CH.n > (mobW ? 10 : 22)) { CH._prevN = CH.n; CH.n = mobW ? 7 : 18; store.set('chn', CH.n); }
-  } else if (t !== 'fp' && prev === 'fp' && CH._prevN) {
-    CH.n = CH._prevN; CH._prevN = 0; store.set('chn', CH.n);
+    if (CH.n > (mobW ? 10 : 22)) { CH._prevN = CH.n; CH.n = mobW ? 7 : 18; }
+  } else if (t !== 'fp' && prev === 'fp') {
+    CH.n = CH._prevN || (CH.n < 20 ? 90 : CH.n); CH._prevN = 0; store.set('chn', CH.n);
+  } else if (t !== 'fp' && CH.n < 20) {
+    CH.n = 90; store.set('chn', CH.n);
   }
   CH.type = t; store.set('cht', CH.type);
   const ct = $('#c-type'); if (ct) ct.value = CH.type;
