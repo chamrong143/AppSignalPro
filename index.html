@@ -53,7 +53,7 @@
 }
 
 </style>
-<title>ORDER FLOW PRO v6.19</title>
+<title>ORDER FLOW PRO v6.21</title>
 <meta name="theme-color" content="#05071e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1304,7 +1304,7 @@ html[data-theme="dark"] body{
 html{height:-webkit-fill-available;-webkit-text-size-adjust:100%}
 body{overscroll-behavior-y:contain;-webkit-tap-highlight-color:transparent}
 button,.chip,.cxb,.tfb,.ctb,#chart{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
-#chart,#chart svg{touch-action:none;overscroll-behavior:none}
+#chart,#chart svg{touch-action:none;overscroll-behavior:none}#chart svg{display:block}
 .cxbar,.tools,#fp-bar,#tpo-bar,#of-ov-bar,.seg{-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .cxbar::-webkit-scrollbar,.tools::-webkit-scrollbar,#fp-bar::-webkit-scrollbar,#tpo-bar::-webkit-scrollbar,#of-ov-bar::-webkit-scrollbar{display:none}
 @media(pointer:coarse){
@@ -2221,7 +2221,7 @@ html[data-theme="classic"] .card,html[data-theme="classic"] .cxfast,html[data-th
 .split-wrap{display:grid;grid-template-columns:1fr;gap:8px}
 .split-wrap.on{grid-template-columns:1.45fr 1fr}
 @media(max-width:900px){.split-wrap.on{grid-template-columns:1fr}}
-.split-pane{background:rgba(8,13,26,.85);border:1px solid rgba(56,189,248,.24);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;min-height:240px}
+.split-pane{background:rgba(8,13,26,.85);border:1px solid rgba(56,189,248,.24);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;min-height:240px}.split-pane[hidden]{display:none!important}
 .split-hdr{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;font-weight:700;color:#7dd3fc}
 .split-hdr button{padding:3px 8px;border-radius:7px;border:1px solid rgba(148,163,184,.25);background:rgba(255,255,255,.05);color:#cbd5e1;font:700 10.5px var(--f-sans,system-ui);cursor:pointer}
 .split-hdr button.on{background:rgba(56,189,248,.22);border-color:rgba(56,189,248,.55);color:#e0f7ff}
@@ -6209,7 +6209,7 @@ if (window.__replay && window.__replay.on && window.__replay.pos) {
 s += `<g id="xh" style="display:none;pointer-events:none"><line id="xh-l" y1="${pt}" y2="${Hh - pb}" stroke="var(--mut)" stroke-dasharray="3 3"/><line id="xh-h" x1="${pl}" x2="${xr}" stroke="var(--mut)" stroke-dasharray="3 3"/><rect id="xh-pb" x="${xr}" width="${pr - 2}" height="18" rx="3" fill="var(--ink)"/><text id="xh-pt" x="${xr + 5}" font-size="${mob ? 10 : 11}" font-weight="800" fill="var(--surface)" font-family="${mono}"></text><rect id="xh-tb" y="${Hh - pb + 2}" width="46" height="18" rx="4" fill="var(--ink)"/><text id="xh-tt" y="${Hh - pb + 15}" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--surface)" font-family="${mono}"></text></g></svg>`;
 const f0 = show[0].o, lk = c[n - 1], dl = lk.c - f0, dp = dl / f0 * 100, tfL = ({ '5min': 'M5', '15min': 'M15', '30min': 'M30', '1h': 'H1', '4h': 'H4' })[S.cfg.tf] || S.cfg.tf;
 const _hm = ofBarMetrics(c, st, end, A), _hl = _hm.last, _hf = v => Math.abs(v) >= 1000 ? (v / 1000).toFixed(1) + 'K' : Math.round(v), _hImb = _hl && (_hl.bid > 0 || _hl.ask > 0) ? (Math.max(_hl.ask, _hl.bid) / Math.max(1, Math.min(_hl.ask, _hl.bid))).toFixed(1) + 'x' : '1.0x';
-const head = `<div class="cxh"><div class="r1"><span class="sy">${SYM.name}</span><span class="tf">${tfL}</span><b class="p">${pf(lk.c, 2)}</b>${S.source === 'live' ? `<span class="cdn" data-t="${lk.t}" data-m="${({ '5min': 5, '15min': 15, '30min': 30, '1h': 60, '4h': 240 })[S.cfg.tf] || 15}" title="ពេលនៅសល់មុនបិទ candle">${cdnText(lk.t, ({ '5min': 5, '15min': 15, '30min': 30, '1h': 60, '4h': 240 })[S.cfg.tf] || 15)}</span>` : ''}<em class="${dl >= 0 ? 'u' : 'd'}">${dl >= 0 ? '▲' : '▼'} ${pf(Math.abs(dl), 2)}<span class="pc">(${dp.toFixed(2)}%)</span></em>${stateBadge()}</div><div class="r2"><span>O <b>${pf(lk.o, 2)}</b></span><span>H <b>${pf(lk.h, 2)}</b></span><span>L <b>${pf(lk.l, 2)}</b></span><span>C <b>${pf(lk.c, 2)}</b></span><span>ATR <b>${pf(A, 2)}</b></span><span style="color:${_hl && _hl.delta >= 0 ? 'var(--up)' : 'var(--dn)'}">Δ <b>${_hl ? (_hl.delta >= 0 ? '+' : '') + _hf(_hl.delta) : '—'}</b></span><span style="color:#38bdf8">CVD <b>${_hl ? (_hl.cvd >= 0 ? '+' : '') + _hf(_hl.cvd) : '—'}</b></span><span style="color:var(--gold)">IMB <b>${_hImb}</b></span>${_hl && _hl.dPct != null ? `<span style="color:${_hl.dPct >= 0 ? 'var(--up)' : 'var(--dn)'}">Δ% <b>${_hl.dPct >= 0 ? '+' : ''}${_hl.dPct}%</b></span>` : ''}</div><div class="r3" id="xh-t"></div></div>`;
+const head = `<div class="cxh"><div class="r1"><span class="sy">${SYM.name}</span><span class="tf">${tfL}</span><b class="p">${pf(lk.c, 2)}</b>${S.source === 'live' ? `<span class="cdn" data-t="${lk.t}" data-m="${({ '5min': 5, '15min': 15, '30min': 30, '1h': 60, '4h': 240 })[S.cfg.tf] || 15}" title="ពេលនៅសល់មុនបិទ candle">${cdnText(lk.t, ({ '5min': 5, '15min': 15, '30min': 30, '1h': 60, '4h': 240 })[S.cfg.tf] || 15)}</span>` : ''}<em class="${dl >= 0 ? 'u' : 'd'}">${dl >= 0 ? '▲' : '▼'} ${pf(Math.abs(dl), 2)}<span class="pc">(${dp.toFixed(2)}%)</span></em></div><div class="r2"><span>O <b>${pf(lk.o, 2)}</b></span><span>H <b>${pf(lk.h, 2)}</b></span><span>L <b>${pf(lk.l, 2)}</b></span><span>C <b>${pf(lk.c, 2)}</b></span><span>ATR <b>${pf(A, 2)}</b></span><span style="color:${_hl && _hl.delta >= 0 ? 'var(--up)' : 'var(--dn)'}">Δ <b>${_hl ? (_hl.delta >= 0 ? '+' : '') + _hf(_hl.delta) : '—'}</b></span><span style="color:#38bdf8">CVD <b>${_hl ? (_hl.cvd >= 0 ? '+' : '') + _hf(_hl.cvd) : '—'}</b></span><span style="color:var(--gold)">IMB <b>${_hImb}</b></span>${_hl && _hl.dPct != null ? `<span style="color:${_hl.dPct >= 0 ? 'var(--up)' : 'var(--dn)'}">Δ% <b>${_hl.dPct >= 0 ? '+' : ''}${_hl.dPct}%</b></span>` : ''}</div><div class="r3" id="xh-t"></div></div>`;
 box.innerHTML = head + s; try { renderInfoStrip(r, c, A); } catch (e) { console.error('infoStrip', e); }
 $('#legend').innerHTML = `<span><i style="background:var(--gold)"></i>LQ Sweep · Kill Zone · CHoCH</span><span><i style="background:var(--zone)"></i>MSS · OB · OTE</span><span><i style="background:var(--up)"></i>FVG/Demand · BOS ↑</span><span><i style="background:var(--dn)"></i>FVG/Supply · BOS ↓</span><span><i style="background:#b478ff"></i>BPR</span><span><i style="background:rgba(160,180,230,.6)"></i>Asia Range</span>`;
 } catch (err) {
@@ -9787,7 +9787,7 @@ if (hit >= 0) CH.alerts.splice(hit, 1); else CH.alerts.push({ p: Math.round(p * 
 if (CH.ru && CH.geo && S.candles) { const g = CH.geo, svg = box.querySelector('svg'), rc = svg.getBoundingClientRect(), px = (ev.clientX - rc.left) * (g.W / rc.width), py = (ev.clientY - rc.top) * (g.Hh / rc.height);
 if (py > g.pt - 6 && py < g.Hh - g.pb) { const i = Math.max(0, Math.min(S.candles.length - 1, Math.round((px - g.pl) / g.step - .5) + g.st)), p = g.hi - (py - g.pt) / (g.Hh - g.pt - g.pb) * (g.hi - g.lo), m = CH.meas;
 if (!m || m._done) CH.meas = { a: { i, p }, _done: false }; else { m.b = { i, p }; m._done = true; } redraw(); return; } }
-ptrs.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+const _nowP = Date.now(); ptrs.forEach((v, k) => { if (!v.ts || _nowP - v.ts > 8000) ptrs.delete(k); }); ptrs.set(ev.pointerId, { x: ev.clientX, y: ev.clientY, ts: _nowP });
 if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d0: Math.hypot(a.x - b.x, a.y - b.y) || 1, n0: CH.n }; drag = null; clr(); return; }
 const g = CH.geo, rc = box.getBoundingClientRect(), px = g ? (ev.clientX - rc.left) * (g.W / rc.width) : 0;
 const onAxis = !!(g && px >= g.xr);
@@ -9811,7 +9811,7 @@ lastTap = now;
 });
 box.addEventListener('pointermove', ev => {
 if (mmd) { mmSet(ev); return; }
-if (ptrs.has(ev.pointerId)) ptrs.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+if (ptrs.has(ev.pointerId)) ptrs.set(ev.pointerId, { x: ev.clientX, y: ev.clientY, ts: Date.now() });
 if (pinch && ptrs.size >= 2) { clearTimeout(lpTimer); const [a, b] = [...ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y) || 1, minN = CH.type === 'fp' ? 2 : 12, nn = Math.max(minN, Math.min(400, Math.round(pinch.n0 * pinch.d0 / d))); if (nn !== CH.n) { CH.n = nn; redraw(); } return; }
 if (drag && (ev.buttons || ev.pointerType === 'touch') && CH.geo) {
   if (CH.ru && CH.meas && CH.meas.a && !CH.meas._done && CH.geo && S.candles) {
@@ -9867,7 +9867,7 @@ const up = ev => {
   if (ptrs.size < 2) { if (pinch) { store.set('chn', CH.n); syncN(); } pinch = null; }
   if (!ptrs.size) drag = null;
 };
-box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up); box.addEventListener('lostpointercapture', up); window.addEventListener('blur', () => { ptrs.clear(); pinch = null; drag = null; mmd = false; });
 box.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse' && !xhLocked) clr(); });
 box.addEventListener('dblclick', ev => { const g = CH.geo, rc = box.getBoundingClientRect(); if (g && (ev.clientX - rc.left) * (g.W / rc.width) >= g.xr) resetAutoScale(); else resetToLive(); });
 box.addEventListener('wheel', ev => { ev.preventDefault(); if (Math.abs(ev.deltaX) > Math.abs(ev.deltaY) && CH.geo) { const minOff = -Math.max(20, Math.round(CH.n * 0.72)); CH.off = Math.max(minOff, Math.min(S.candles.length - 40, CH.off + Math.sign(ev.deltaX) * 3)); redraw(); } else zoom(ev.deltaY > 0 ? 1 : -1); }, { passive: false });
@@ -9875,7 +9875,7 @@ document.addEventListener('keydown', e => { if (/INPUT|SELECT|TEXTAREA/.test((e.
 if (e.key === 'ArrowLeft') { CH.off = Math.min(S.candles ? S.candles.length - 40 : 0, CH.off + 5); redraw(); } else if (e.key === 'ArrowRight') { const minOff = -Math.max(20, Math.round(CH.n * 0.72)); CH.off = Math.max(minOff, CH.off - 5); redraw(); }
 else if (e.key === '+' || e.key === '=') zoom(-1); else if (e.key === '-') zoom(1); else if (e.key === 'End') { CH.off = 0; redraw(); } else if (e.key === 'Escape' && vc.classList.contains('fs')) fs(false); });
 try { new IntersectionObserver(es => document.body.classList.toggle('cxs', !es[0].isIntersecting), { threshold: .05 }).observe(box); } catch (e) { }
-let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { if (!vc.hidden) renderChart(); }, 120); }).observe(box);
+/* single ResizeObserver on box handled above */
 setInterval(() => { if (document.hidden) return; const e = $('#cd'); if (e) e.textContent = cdText(); }, 1000);
 }
 document.querySelectorAll('nav button[data-v]').forEach(b => b.onclick = () => go(b.dataset.v));
